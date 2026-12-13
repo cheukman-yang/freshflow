@@ -38,12 +38,17 @@ import {
   VETERAN_WASTE_RATE_PCT,
 } from '@/lib/formulas';
 import type {
+  AiSource,
   AllowedDiscount,
   DeliItem,
   Locale,
   OverrideReasonId,
   WeatherCondition,
 } from '@/types/freshflow';
+
+function isLiveAiSource(source?: AiSource): boolean {
+  return source === 'ai& Live AI' || source === 'aiand';
+}
 
 export interface ChiefTabletProps {
   initialSubTab?: 'plan' | 'markdown';
@@ -1100,13 +1105,13 @@ export function ChiefTablet({
                         </span>
                         <span
                           className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
-                            latestLogForSelectedItem?.source === 'aiand'
+                            isLiveAiSource(latestLogForSelectedItem?.source)
                               ? 'bg-emerald-700 text-white'
                               : 'bg-slate-800 text-white'
                           }`}
                         >
-                          {latestLogForSelectedItem?.source === 'aiand'
-                            ? 'ai& API'
+                          {isLiveAiSource(latestLogForSelectedItem?.source)
+                            ? 'ai& Live AI'
                             : isEn
                               ? 'Local Instant AI'
                               : 'ローカル即時AI'}
@@ -1224,13 +1229,13 @@ export function ChiefTablet({
                               </span>
                               <span
                                 className={`rounded px-2 py-0.5 text-xs font-bold ${
-                                  log.source === 'aiand'
+                                  isLiveAiSource(log.source)
                                     ? 'bg-emerald-700 text-white'
                                     : 'bg-slate-700 text-white'
                                 }`}
                               >
-                                {log.source === 'aiand'
-                                  ? 'ai& API'
+                                {isLiveAiSource(log.source)
+                                  ? 'ai& Live AI'
                                   : isEn
                                     ? 'Local Instant AI'
                                     : 'ローカル即時AI'}

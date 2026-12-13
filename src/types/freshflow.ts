@@ -10,6 +10,8 @@ export type OverrideReasonId =
   | 'school_holiday'
   | 'veteran_intuition';
 
+export type AiSource = 'ai& Live AI' | 'aiand' | 'fallback';
+
 export type AllowedDiscount = 0 | 20 | 30 | 50;
 
 export interface OverrideLog {
@@ -30,7 +32,7 @@ export interface OverrideLog {
   learnedTag?: string;
   learnedTagEn?: string;
   locale?: Locale;
-  source: 'aiand' | 'fallback';
+  source: AiSource;
 }
 
 export interface DeliItem {

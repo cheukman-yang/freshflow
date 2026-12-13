@@ -14,6 +14,7 @@ import {
 } from '@/data/mockData';
 import { calculatePlanBreakdown } from '@/lib/formulas';
 import type {
+  AiSource,
   AllowedDiscount,
   CfoSliderParams,
   FreshFlowState,
@@ -267,7 +268,7 @@ export function FreshFlowProvider({
       let aiNextForecastDeltaPct = input.delta >= 0 ? 4 : -4;
       let learnedTagJa = reasonLabelJa;
       let learnedTagEn = reasonLabelEn;
-      let source: 'aiand' | 'fallback' = 'fallback';
+      let source: AiSource = 'fallback';
 
       try {
         const res = await fetch('/api/ai', {
@@ -296,7 +297,7 @@ export function FreshFlowProvider({
             learnedTag?: string;
             learnedTagJa?: string;
             learnedTagEn?: string;
-            source?: 'aiand' | 'fallback';
+            source?: AiSource;
           };
           if (typeof data.rationaleJa === 'string' && data.rationaleJa.trim()) {
             aiRationaleJa = data.rationaleJa.trim();
@@ -347,7 +348,11 @@ export function FreshFlowProvider({
             learnedTagEn = data.learnedTag.trim();
           }
 
-          if (data.source === 'aiand' || data.source === 'fallback') {
+          if (
+            data.source === 'ai& Live AI' ||
+            data.source === 'aiand' ||
+            data.source === 'fallback'
+          ) {
             source = data.source;
           }
         }
